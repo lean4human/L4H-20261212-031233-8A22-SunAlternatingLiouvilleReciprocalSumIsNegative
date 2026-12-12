@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At cutoff one the interval consists of one alone. An exact integer cutoff includes that integer, and a noninteger cutoff includes the terms through its floor.",
+      "clause": "real-cutoff-and-index-range",
+      "conclusion": "The sum in the conclusion is taken over exactly the positive integers at or below the real cutoff, so each asserted comparison has the original range.",
+      "definitions": "The natural floor gives the largest admissible integer index because the real cutoff is at least one. The finite interval is closed at both endpoints.",
+      "dependencies": "Mathlib provides the real order, natural floor, and closed finite interval of natural numbers that express the condition and range.",
+      "hypotheses": "The real inequality in the premise is inclusive at one. The index qualification is imposed by the interval beginning at the natural number one.",
+      "nonvacuity": "The inclusive lower bound admits one and all larger reals. Its natural floor is at least one throughout the admitted domain, yielding a nonempty finite index set.",
+      "quantifiers": "Sun says for any cutoff at least one. The Lean binder ranges over all real cutoffs and places the lower bound in the antecedent.",
+      "scope_and_credit": "The cutoff convention belongs to Sun’s opening assertion in part two of Hypothesis One dot One, page seven of the thirteenth preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For index one the count is zero, so the sign is minus one. For index four the two factors of two contribute a count of two.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "In each summand, Lean subtracts the prime factor count from the index after converting both to integers, giving the parity exponent specified by Sun.",
+      "definitions": "Capital Omega counts every prime factor with its multiplicity on page two. ArithmeticFunction.cardFactors is that count, and the factorization of one contributes zero.",
+      "dependencies": "Mathlib supplies ArithmeticFunction.cardFactors and the conversion from natural numbers to integers used for the exponent.",
+      "hypotheses": "The surrounding finite interval starts at one, so the count is used exclusively on positive integers. It requires no primality or squarefreeness assumption.",
+      "nonvacuity": "The count contributes already at the first term, and repeated prime factors enter the sum at cutoffs of four and above.",
+      "quantifiers": "The count is defined for every positive integer index in the sum. Lean applies the same count to every natural number in the closed interval.",
+      "scope_and_credit": "Sun defines the multiplicity convention on page two and uses it in Equation One dot Twenty-Two. The explicit value at one follows from the empty factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at cutoff one is minus one, from the only summand. The final comparison excludes equality with zero at every cutoff.",
+      "clause": "weighted-sum-strict-negativity",
+      "conclusion": "Lean compares the entire finite weighted sum strictly with real zero. This gives precisely the strict negative sign asserted in Equation One dot Twenty-Two.",
+      "definitions": "The term is minus one raised to the integer difference between the index and its prime factor count, divided by the positive index in the real numbers.",
+      "dependencies": "The definition uses Mathlib real division and integer powers, the prime factor count, and the finite sum. Sun’s follow-up statements supply context for the significance of the target.",
+      "hypotheses": "The cutoff is at least one, so the natural floor makes the interval nonempty. The denominator in every term is the real image of a positive integer.",
+      "nonvacuity": "Every permitted cutoff gives a finite sum with a nonzero denominator in each term, and strict negativity is a substantive claim on those values.",
+      "quantifiers": "The strict inequality must hold at every admissible real cutoff. Each ordinary positive integer in that cutoff’s closed interval contributes one term.",
+      "scope_and_credit": "Sun posed this sign assertion as the first clause of part two. His later theorem proves convergence to zero and the implication from the strict sign condition to the Riemann Hypothesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6aecf15e4fa1d6422a4434555c13c8d3819f287c9a66ed10aac8896aee8a9a0",
+  "repository": "lean4human/L4H-20261212-031233-8A22-SunAlternatingLiouvilleReciprocalSumIsNegative",
+  "reviewer_operation": "site-review-nWXsFAW43qw7bv_m7Ub8SitP-BdlzSN4XRSRVsVyrQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening assertion of part two of Hypothesis One dot One appears on page seven and states strict negativity for every real cutoff at least one. The reviewed clauses cover the cutoff and interval, the prime factor count with multiplicity, the signed reciprocal weight, and the final strict comparison. The following sentence presents separate normalized bounds, and the next page gives convergence to zero and an implication to the Riemann Hypothesis.",
+  "source_digest": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d",
+  "target_id": "proposition"
+}

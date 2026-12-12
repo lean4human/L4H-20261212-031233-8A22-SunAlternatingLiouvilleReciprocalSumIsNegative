@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cutoff $x$ is real and satisfies $x\\ge 1$. The summation is over positive integers $n\\le x$.",
+      "id": "real-cutoff-and-index-range",
+      "lean_fragment": "∀ x : ℝ, (1 : ℝ) ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "Int.ofNat n - Int.ofNat (ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real cutoff $x\\ge 1$, define\n$$\nT(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nSun conjectures that $T(x)<0$ for every real $x\\ge 1$.",
+      "id": "weighted-sum-strict-negativity",
+      "lean_fragment": "∀ x : ℝ, (1 : ℝ) ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℝ) ^ (Int.ofNat n - Int.ofNat (ArithmeticFunction.cardFactors n)) /\n        (n : ℝ)) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the universal sign assertion for the reciprocal sum over positive integers up to the real cutoff. It uses the number of prime factors counted with multiplicity.",
+      "credit": "Zhi-Wei Sun posed the conjecture in On a pair of zeta functions. The thirteenth preprint version is dated October twenty, twenty sixteen. Sun reports checking the second part through two billion and proves convergence of the sum to zero and the implication to the Riemann Hypothesis.",
+      "motivation": "The conjecture asks whether the alternating Liouville reciprocal sum stays strictly negative at every real cutoff from one onward. Sun showed that a proof would imply the Riemann Hypothesis.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x\\ge 1$, define\n$$\nT(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nSun conjectures that $T(x)<0$ for every real $x\\ge 1$.",
+      "title": "Sun’s hypothesis on negativity of the alternating Liouville reciprocal sum"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题形式化了交错刘维尔倒数和的全称符号断言。求和取不超过实截点的正整数，素因子按重数计。",
+      "credit": "孙智伟在《一对泽塔函数》中提出这项猜想。所引作者预印本第十三版日期为二〇一六年十月二十日。作者报告第二部分的数值核查截至二十亿，并证明倒数和趋于零以及该符号断言蕴含黎曼猜想。",
+      "motivation": "这项猜想询问交错刘维尔倒数和在从一开始的每个实数截点是否都严格为负。孙智伟证明，这一符号断言成立便能推出黎曼猜想。",
+      "statement": "对每个正整数 $n$，记 $\\Omega(n)$ 为 $n$ 的素因子个数，按重数计，且 $\\Omega(1)=0$。对实数截点 $x\\ge 1$，定义\n$$\nT(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\n孙智伟猜想，对每个实数 $x\\ge 1$，都有 $T(x)<0$。",
+      "title": "孙智伟关于交错刘维尔倒数和恒负的假设"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031233-8A22-SunAlternatingLiouvilleReciprocalSumIsNegative",
+  "review_scope": {
+    "boundary_cases": "The cutoff one is included and gives the single term minus one. At every integer cutoff the corresponding term is included, and a cutoff between consecutive integers selects the same terms as its floor.",
+    "correspondence": {
+      "conclusion": "The total of the weighted reciprocal terms is strictly negative at each admissible cutoff.",
+      "correspondence": "The Lean binder quantifies over real numbers. Its natural interval ends at the natural floor, and its real summand uses the integer difference between the index and the prime factor count as the exponent of minus one.",
+      "definitions": "Page two defines capital Omega as the total number of prime factors counted with multiplicity. The prime factor count at one is zero. Equation One dot Twenty-Two defines the weighted reciprocal sum.",
+      "hypotheses": "The cutoff is a real number at least one. The sum ranges over the positive integers at or below that cutoff, and its upper endpoint is included.",
+      "reviewer": "site-review-nWXsFAW43qw7bv_m7Ub8SitP-BdlzSN4XRSRVsVyrQA",
+      "scope": "This target is the opening assertion of part two on page seven. Sun states two further normalized bounds immediately afterward in the same part, and the unweighted sum has separate assertions in part one.",
+      "source_statement": "On page seven of the thirteenth preprint, the opening assertion of part two of Hypothesis One dot One demands strict negativity of the alternating reciprocal sum at every cutoff from one onward."
+    },
+    "dependencies": "The target imports Mathlib for real order and powers, natural floor, finite intervals and sums, and the prime factor count with multiplicity. Sun’s finite check and subsequent theorem supply context for the open question.",
+    "domains": "Cutoffs, summands, and the sum are real. The summation indices are positive natural numbers. The difference defining the exponent is taken in the integers.",
+    "nonvacuity": "One is an admissible cutoff. Every admissible cutoff has natural floor at least one, so each sum contains at least its first term.",
+    "preparer": "site-publication-1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
+    "reviewer": "site-review-nWXsFAW43qw7bv_m7Ub8SitP-BdlzSN4XRSRVsVyrQA",
+    "source_sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d",
+    "target_digest": "99ae99eb2333addf9f9ae64f9bd24abaceb1f7f87a03342f175e3e04a58b4a7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page seven, Hypothesis One dot One, part two, opening assertion, Equation One dot Twenty-Two.",
+    "path": "README.md",
+    "prior_credit": "Sun posed the conjecture and reported computational verification of part two up to two billion. He also proved convergence of the sum to zero and showed that strict negativity at every cutoff in the stated range implies the Riemann Hypothesis.",
+    "revision": "1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
+    "sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d"
+  },
+  "source_digest": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d",
+  "sources": {
+    "README.md": {
+      "sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (1 : ℝ) ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℝ) ^ (Int.ofNat n - Int.ofNat (ArithmeticFunction.cardFactors n)) /\n        (n : ℝ)) < 0\n",
+    "state": "preparing",
+    "target_digest": "99ae99eb2333addf9f9ae64f9bd24abaceb1f7f87a03342f175e3e04a58b4a7c"
+  },
+  "target_id": "proposition"
+}

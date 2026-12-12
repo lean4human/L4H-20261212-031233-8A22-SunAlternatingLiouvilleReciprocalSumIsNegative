@@ -24,6 +24,30 @@
           "value": "这项猜想询问交错刘维尔倒数和是否在从一开始的每个实数截点都严格为负。证明这一断言即可推出黎曼猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff one is included and gives the single term minus one. At every integer cutoff the corresponding term is included, and a cutoff between consecutive integers selects the same terms as its floor.",
+        "correspondence": {
+          "conclusion": "The total of the weighted reciprocal terms is strictly negative at each admissible cutoff.",
+          "correspondence": "The Lean binder quantifies over real numbers. Its natural interval ends at the natural floor, and its real summand uses the integer difference between the index and the prime factor count as the exponent of minus one.",
+          "definitions": "Page two defines capital Omega as the total number of prime factors counted with multiplicity. The prime factor count at one is zero. Equation One dot Twenty-Two defines the weighted reciprocal sum.",
+          "hypotheses": "The cutoff is a real number at least one. The sum ranges over the positive integers at or below that cutoff, and its upper endpoint is included.",
+          "reviewer": "site-review-nWXsFAW43qw7bv_m7Ub8SitP-BdlzSN4XRSRVsVyrQA",
+          "scope": "This target is the opening assertion of part two on page seven. Sun states two further normalized bounds immediately afterward in the same part, and the unweighted sum has separate assertions in part one.",
+          "source_statement": "On page seven of the thirteenth preprint, the opening assertion of part two of Hypothesis One dot One demands strict negativity of the alternating reciprocal sum at every cutoff from one onward."
+        },
+        "dependencies": "The target imports Mathlib for real order and powers, natural floor, finite intervals and sums, and the prime factor count with multiplicity. Sun’s finite check and subsequent theorem supply context for the open question.",
+        "domains": "Cutoffs, summands, and the sum are real. The summation indices are positive natural numbers. The difference defining the exponent is taken in the integers.",
+        "evidence": {
+          "audit_sha256": "c5337ca9fcff796126cf1be8b36e225f5439f3fac7d49168d9454ab3675e3db8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6aecf15e4fa1d6422a4434555c13c8d3819f287c9a66ed10aac8896aee8a9a0"
+        },
+        "nonvacuity": "One is an admissible cutoff. Every admissible cutoff has natural floor at least one, so each sum contains at least its first term.",
+        "preparer": "site-publication-1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
+        "reviewer": "site-review-nWXsFAW43qw7bv_m7Ub8SitP-BdlzSN4XRSRVsVyrQA",
+        "source_sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d",
+        "target_digest": "99ae99eb2333addf9f9ae64f9bd24abaceb1f7f87a03342f175e3e04a58b4a7c"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
         "sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99ae99eb2333addf9f9ae64f9bd24abaceb1f7f87a03342f175e3e04a58b4a7c"
     }
   }
