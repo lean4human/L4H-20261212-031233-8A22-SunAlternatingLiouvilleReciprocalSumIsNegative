@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031233-8A22-SunAlternatingLiouvilleReciprocalSumIsNegative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x\\ge 1$, define\n$$\nT(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nSun conjectures that $T(x)<0$ for every real $x\\ge 1$.",
+          "title": "Sun’s hypothesis on negativity of the alternating Liouville reciprocal sum",
+          "value": "The conjecture asks whether the alternating Liouville reciprocal sum stays strictly negative at every cutoff from one onward. A proof would imply the Riemann Hypothesis."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $\\Omega(n)$ 为 $n$ 的素因子个数，按重数计，且 $\\Omega(1)=0$。对实数截点 $x\\ge 1$，定义\n$$\nT(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\n孙智伟猜想，对每个实数 $x\\ge 1$，都有 $T(x)<0$。",
+          "title": "孙智伟关于交错刘维尔倒数和恒负的假设",
+          "value": "这项猜想询问交错刘维尔倒数和是否在从一开始的每个实数截点都严格为负。证明这一断言即可推出黎曼猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page seven, Hypothesis One dot One, part two, opening assertion, Equation One dot Twenty-Two.",
+        "path": "README.md",
+        "prior_credit": "Sun posed the conjecture and reported computational verification of part two up to two billion. He also proved convergence of the sum to zero and showed that strict negativity at every cutoff in the stated range implies the Riemann Hypothesis.",
+        "revision": "1df2ab905d2df7c583d878e4ec08eb18f854f8f8",
+        "sha256": "e76b82646e9273b8c8823a53e6bfaf96b4c8f130333cf5025ea2a822ef55e59d"
+      },
+      "state": "preparing",
+      "target_digest": "99ae99eb2333addf9f9ae64f9bd24abaceb1f7f87a03342f175e3e04a58b4a7c"
+    }
+  }
 }
